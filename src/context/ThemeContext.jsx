@@ -21,7 +21,7 @@ export const ThemeProvider = ({ children }) => {
     }
   }, [darkMode]);
 
-  const toggleDarkMode = () => setDarkMode(prev => !prev);
+  const toggleTheme = () => setDarkMode(prev => !prev);
 
   const muiTheme = createTheme({
     palette: {
@@ -36,7 +36,7 @@ export const ThemeProvider = ({ children }) => {
   });
 
   return (
-    <ThemeContext.Provider value={{ darkMode, toggleDarkMode }}>
+    <ThemeContext.Provider value={{ darkMode, toggleTheme }}>
       <MuiThemeProvider theme={muiTheme}>
         {children}
       </MuiThemeProvider>

@@ -24,7 +24,7 @@ const TransactionTable = ({ transactions, onEdit, onDelete }) => {
         <TableHead className="bg-slate-50 dark:bg-slate-800">
           <TableRow>
             <TableCell sx={{ fontWeight: 600, color: 'var(--mui-palette-text-primary)' }}>Date</TableCell>
-            <TableCell sx={{ fontWeight: 600, color: 'var(--mui-palette-text-primary)' }}>Category</TableCell>
+            <TableCell sx={{ fontWeight: 600, color: 'var(--mui-palette-text-primary)' }}>Transaction</TableCell>
             <TableCell sx={{ fontWeight: 600, color: 'var(--mui-palette-text-primary)' }}>Type</TableCell>
             <TableCell align="right" sx={{ fontWeight: 600, color: 'var(--mui-palette-text-primary)' }}>Amount</TableCell>
             {role === 'admin' && (
@@ -37,7 +37,15 @@ const TransactionTable = ({ transactions, onEdit, onDelete }) => {
             <TableRow key={row.id} hover sx={{ '&:last-child td, &:last-child th': { border: 0 }, transition: 'background-color 0.15s' }}>
               <TableCell sx={{ color: 'var(--mui-palette-text-secondary)', fontSize: '0.9rem' }}>{row.date}</TableCell>
               <TableCell>
-                <div className="font-medium text-slate-700 dark:text-slate-200">{row.category}</div>
+                <div className="flex flex-col">
+                  {/* Mapping fallback so legacy transactions still show safely */}
+                  <span className="font-semibold text-slate-800 dark:text-slate-100">
+                    {row.name || row.category}
+                  </span>
+                  <span className="text-xs font-medium text-slate-400 dark:text-slate-500">
+                    {row.category}
+                  </span>
+                </div>
               </TableCell>
               <TableCell>
                 <Chip 
@@ -52,7 +60,7 @@ const TransactionTable = ({ transactions, onEdit, onDelete }) => {
                 />
               </TableCell>
               <TableCell align="right" sx={{ fontWeight: 600, fontSize: '0.95rem', color: row.type === 'income' ? '#059669' : '#e11d48' }}>
-                {row.type === 'income' ? '+' : '-'}${row.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                {row.type === 'income' ? '+' : '-'}₹{row.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}
               </TableCell>
               {role === 'admin' && (
                 <TableCell align="center">

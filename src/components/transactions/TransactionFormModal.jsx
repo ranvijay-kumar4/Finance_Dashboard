@@ -3,14 +3,17 @@ import { Dialog, DialogTitle, DialogContent, DialogActions, Button, TextField, M
 import { X } from 'lucide-react';
 
 const TransactionFormModal = ({ open, onClose, onSave, initialData }) => {
-  const [formData, setFormData] = useState({ date: '', amount: '', category: '', type: 'expense' });
+  const [formData, setFormData] = useState({ name: '', date: '', amount: '', category: '', type: 'expense' });
   const [errors, setErrors] = useState({});
 
   useEffect(() => {
     if (initialData) {
-      setFormData({ ...initialData });
+      setFormData({ 
+        ...initialData,
+        name: initialData.name || '' // Handling legacy transactions gracefully
+      });
     } else {
-      setFormData({ date: new Date().toISOString().split('T')[0], amount: '', category: '', type: 'expense' });
+      setFormData({ name: '', date: new Date().toISOString().split('T')[0], amount: '', category: '', type: 'expense' });
     }
     setErrors({});
   }, [initialData, open]);
@@ -24,6 +27,7 @@ const TransactionFormModal = ({ open, onClose, onSave, initialData }) => {
 
   const handleSave = () => {
     const newErrors = {};
+    if (!formData.name || formData.name.trim() === '') newErrors.name = "Transaction name is required";
     if (!formData.amount || isNaN(formData.amount) || Number(formData.amount) <= 0) newErrors.amount = "Must be a valid positive amount";
     if (!formData.category || formData.category.trim() === '') newErrors.category = "Category is required";
     if (!formData.date) newErrors.date = "Date is required";
@@ -52,30 +56,46 @@ const TransactionFormModal = ({ open, onClose, onSave, initialData }) => {
       
       <DialogContent sx={{ px: 6, pb: 2 }}>
         <div className="space-y-5 pt-2">
+          
           <TextField
-            label="Date"
-            type="date"
-            name="date"
-            value={formData.date}
+            label="Transaction Name"
+            name="name"
+            value={formData.name}
             onChange={handleChange}
             fullWidth
-            error={!!errors.date}
-            helperText={errors.date}
-            InputLabelProps={{ shrink: true }}
+            error={!!errors.name}
+            helperText={errors.name}
+            placeholder="e.g. Zomato, Rent, Walmart"
             sx={{ '& .MuiOutlinedInput-root': { borderRadius: '12px' } }}
           />
-          <TextField
-            label="Amount ($)"
-            type="number"
-            name="amount"
-            value={formData.amount}
-            onChange={handleChange}
-            fullWidth
-            error={!!errors.amount}
-            helperText={errors.amount}
-            InputProps={{ inputProps: { min: 0.01, step: 0.01 } }}
-            sx={{ '& .MuiOutlinedInput-root': { borderRadius: '12px' } }}
-          />
+
+          <div className="grid grid-cols-2 gap-4">
+            <TextField
+              label="Date"
+              type="date"
+              name="date"
+              value={formData.date}
+              onChange={handleChange}
+              fullWidth
+              error={!!errors.date}
+              helperText={errors.date}
+              InputLabelProps={{ shrink: true }}
+              sx={{ '& .MuiOutlinedInput-root': { borderRadius: '12px' } }}
+            />
+            <TextField
+               label="Amount (₹)"
+               type="number"
+               name="amount"
+               value={formData.amount}
+               onChange={handleChange}
+               fullWidth
+               error={!!errors.amount}
+               helperText={errors.amount}
+               InputProps={{ inputProps: { min: 0.01, step: 0.01 } }}
+               sx={{ '& .MuiOutlinedInput-root': { borderRadius: '12px' } }}
+             />
+          </div>
+
           <div className="grid grid-cols-2 gap-4">
              <TextField
                label="Type"
@@ -89,18 +109,20 @@ const TransactionFormModal = ({ open, onClose, onSave, initialData }) => {
                <MenuItem value="expense">Expense</MenuItem>
                <MenuItem value="income">Income</MenuItem>
              </TextField>
-             <TextField
-               label="Category"
-               name="category"
-               value={formData.category}
-               onChange={handleChange}
-               fullWidth
-               error={!!errors.category}
-               placeholder="e.g. Food"
-               sx={{ '& .MuiOutlinedInput-root': { borderRadius: '12px' } }}
-             />
+             <div>
+               <TextField
+                 label="Category"
+                 name="category"
+                 value={formData.category}
+                 onChange={handleChange}
+                 fullWidth
+                 error={!!errors.category}
+                 placeholder="e.g. Food"
+                 sx={{ '& .MuiOutlinedInput-root': { borderRadius: '12px' } }}
+               />
+               {errors.category && <FormHelperText error sx={{ mt: 0 }}>{errors.category}</FormHelperText>}
+             </div>
           </div>
-          {errors.category && <FormHelperText error sx={{ mt: -1 }}>{errors.category}</FormHelperText>}
         </div>
       </DialogContent>
       <DialogActions sx={{ px: 6, pb: 6, pt: 2, justifyContent: 'space-between' }}>

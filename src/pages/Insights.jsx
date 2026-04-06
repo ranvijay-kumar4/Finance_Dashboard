@@ -52,27 +52,27 @@ const Insights = () => {
         <InsightCard 
           title="Top Category" 
           value={insights.highestCategory.name} 
-          description={`$${insights.highestCategory.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })} total`}
+          description={`₹${insights.highestCategory.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })} total`}
           icon={<Tag size={24} />}
           statusColor="neutral"
         />
         <InsightCard 
           title="Biggest Expense" 
-          value={`$${insights.biggestExpense.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}`}
+          value={`₹${insights.biggestExpense.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}`}
           description={insights.biggestExpense.category}
           icon={<AlertTriangle size={24} />}
           statusColor="bad"
         />
         <InsightCard 
           title="Monthly Trend" 
-          value={`$${insights.currentMonthTotal.toLocaleString('en-US', { minimumFractionDigits: 2 })}`}
+          value={`₹${insights.currentMonthTotal.toLocaleString('en-US', { minimumFractionDigits: 2 })}`}
           description={`${insights.monthComparison.trendText} from prior`}
           icon={insights.monthComparison.status === 'bad' ? <TrendingUp size={24} /> : <TrendingDown size={24} />}
           statusColor={insights.monthComparison.status}
         />
         <InsightCard 
           title="Latest Activity" 
-          value={`$${insights.latestTransaction.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}`}
+          value={`₹${insights.latestTransaction.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}`}
           description={insights.latestTransaction.date}
           icon={<Clock size={24} />}
           statusColor="good"
@@ -85,13 +85,13 @@ const Insights = () => {
            <ResponsiveContainer width="100%" height="100%">
               <BarChart data={insights.barChartData} margin={{ top: 20, right: 30, left: 10, bottom: 5 }} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} stroke={gridColor} />
-                <XAxis type="number" stroke={textColor} fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value}`} />
+                <XAxis type="number" stroke={textColor} fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `₹${value}`} />
                 <YAxis dataKey="name" type="category" stroke={textColor} fontSize={13} fontWeight={500} tickLine={false} axisLine={false} width={100} />
                 <Tooltip 
                   cursor={{ fill: darkMode ? '#1e293b' : '#f8fafc' }}
                   contentStyle={{ backgroundColor: darkMode ? '#1e293b' : '#fff', borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)', padding: '12px 16px', color: darkMode ? '#f8fafc' : '#0f172a' }}
                   itemStyle={{ fontWeight: 600 }}
-                  formatter={(value) => [`$${value}`, 'Total Spent']}
+                  formatter={(value) => [`₹${value}`, 'Total Spent']}
                 />
                 <Bar dataKey="amount" radius={[0, 8, 8, 0]} barSize={24}>
                   {insights.barChartData.map((entry, index) => (

@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Button, Menu, MenuItem } from '@mui/material';
 import { Download, Plus, ChevronDown } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import { useTransactions } from '../hooks/useTransactions';
 import TransactionTable from '../components/transactions/TransactionTable';
 import FiltersBar from '../components/transactions/FiltersBar';
@@ -8,18 +9,31 @@ import TransactionFormModal from '../components/transactions/TransactionFormModa
 import ConfirmDialog from '../components/transactions/ConfirmDialog';
 import { useRole } from '../context/RoleContext';
 import { useToast } from '../context/ToastContext';
-import { exportToCSV, exportToJSON } from '../utils/exporting';
+import { exportToCSV, exportToJSON, exportToPDF } from '../utils/exporting';
 
 const Transactions = () => {
   const { role } = useRole();
   const { showToast } = useToast();
+  const location = useLocation();
   const { transactions, addTransaction, updateTransaction, deleteTransaction } = useTransactions();
   
-  const [searchQuery, setSearchQuery] = useState('');
+  const searchParams = new URLSearchParams(location.search);
+  const initialSearch = searchParams.get('search') || '';
+
+  const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [typeFilter, setTypeFilter] = useState('all');
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [sortBy, setSortBy] = useState('date');
   const [sortOrder, setSortOrder] = useState('desc'); 
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
+
+  React.useEffect(() => {
+    const freshSearch = new URLSearchParams(location.search).get('search');
+    if (freshSearch !== null) {
+      setSearchQuery(freshSearch);
+    }
+  }, [location.search]);
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState(null);
@@ -37,11 +51,23 @@ const Transactions = () => {
   const filteredTransactions = useMemo(() => {
     return transactions
       .filter(t => {
-        const matchesSearch = t.category.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                              t.type.toLowerCase().includes(searchQuery.toLowerCase());
+        // Search by Category OR Name
+        const lowerSearch = searchQuery.toLowerCase();
+        const matchesSearch = t.category.toLowerCase().includes(lowerSearch) || 
+                              (t.name && t.name.toLowerCase().includes(lowerSearch));
+                              
         const matchesType = typeFilter === 'all' || t.type === typeFilter;
         const matchesCategory = categoryFilter === 'all' || t.category === categoryFilter;
-        return matchesSearch && matchesType && matchesCategory;
+
+        let matchesDates = true;
+        if (startDate) {
+          matchesDates = matchesDates && t.date >= startDate;
+        }
+        if (endDate) {
+          matchesDates = matchesDates && t.date <= endDate;
+        }
+
+        return matchesSearch && matchesType && matchesCategory && matchesDates;
       })
       .sort((a, b) => {
         if (sortBy === 'date') {
@@ -52,7 +78,7 @@ const Transactions = () => {
           return sortOrder === 'desc' ? b.amount - a.amount : a.amount - b.amount;
         }
       });
-  }, [transactions, searchQuery, typeFilter, categoryFilter, sortBy, sortOrder]);
+  }, [transactions, searchQuery, typeFilter, categoryFilter, sortBy, sortOrder, startDate, endDate]);
 
   const handleSaveTransaction = (transactionData) => {
     if (editingTransaction) {
@@ -95,6 +121,7 @@ const Transactions = () => {
     }
     if (format === 'csv') exportToCSV(filteredTransactions);
     if (format === 'json') exportToJSON(filteredTransactions);
+    if (format === 'pdf') exportToPDF(filteredTransactions);
     showToast(`Successfully exported to ${format.toUpperCase()}`, 'success');
   };
 
@@ -117,6 +144,7 @@ const Transactions = () => {
           <Menu anchorEl={anchorEl} open={exportOpen} onClose={() => setAnchorEl(null)} PaperProps={{ sx: { borderRadius: '12px', mt: 1, boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)' } }}>
             <MenuItem onClick={() => handleExport('csv')}>Export as CSV</MenuItem>
             <MenuItem onClick={() => handleExport('json')}>Export as JSON</MenuItem>
+            <MenuItem onClick={() => handleExport('pdf')}>Export as PDF</MenuItem>
           </Menu>
 
           {role === 'admin' && (
@@ -138,6 +166,10 @@ const Transactions = () => {
         setSortBy={setSortBy}
         sortOrder={sortOrder}
         setSortOrder={setSortOrder}
+        startDate={startDate}
+        setStartDate={setStartDate}
+        endDate={endDate}
+        setEndDate={setEndDate}
         categories={categories}
       />
 
@@ -157,7 +189,7 @@ const Transactions = () => {
       <ConfirmDialog 
         open={confirmOpen}
         title="Delete Transaction?"
-        description={`Are you sure you want to permanently delete this transaction for ${transactionToDelete?.category}? This action cannot be undone.`}
+        description={`Are you sure you want to permanently delete this transaction tracking ${transactionToDelete?.name || transactionToDelete?.category}? This action cannot be undone.`}
         onConfirm={executeDelete}
         onCancel={() => setConfirmOpen(false)}
       />

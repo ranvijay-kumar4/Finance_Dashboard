@@ -1,12 +1,13 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Receipt, LineChart, Wallet, X } from 'lucide-react';
+import { LayoutDashboard, Receipt, LineChart, Wallet, X, Briefcase } from 'lucide-react';
 import { IconButton } from '@mui/material';
 
 const Sidebar = ({ mobileOpen, setMobileOpen }) => {
   const navItems = [
     { name: 'Dashboard', path: '/dashboard', icon: <LayoutDashboard size={20} /> },
     { name: 'Transactions', path: '/transactions', icon: <Receipt size={20} /> },
+    { name: 'Investments', path: '/investments', icon: <Briefcase size={20} /> },
     { name: 'Insights', path: '/insights', icon: <LineChart size={20} /> },
   ];
 
@@ -33,9 +34,9 @@ const Sidebar = ({ mobileOpen, setMobileOpen }) => {
             </div>
             Finance Tracker
           </div>
-          <IconButton onClick={() => setMobileOpen(false)} className="md:hidden text-slate-400">
-            <X size={20} />
-          </IconButton>
+          <button onClick={() => setMobileOpen(false)} className="md:hidden text-slate-400 hover:text-white transition-colors p-1">
+            <X size={24} />
+          </button>
         </div>
         
         <nav className="flex-1 py-8 px-4 space-y-2">
@@ -64,7 +65,7 @@ const Sidebar = ({ mobileOpen, setMobileOpen }) => {
           <div className="p-4 bg-gradient-to-br from-indigo-500/10 to-purple-500/10 border border-slate-700/50 dark:border-white/10 rounded-2xl relative overflow-hidden">
             <div className="absolute -right-4 -top-4 w-16 h-16 bg-indigo-500/20 rounded-full blur-xl"></div>
             <p className="text-xs text-slate-400 mb-1 font-medium">Total Balance</p>
-            <p className="text-2xl font-bold text-white tracking-tight">$24,532.00</p>
+            <p className="text-2xl font-bold text-white tracking-tight">₹24,532.00</p>
             <div className="mt-3 text-xs text-emerald-400 flex items-center gap-1 font-medium">
               <span className="bg-emerald-400/10 px-1.5 py-0.5 rounded">+2.4%</span> this month
             </div>

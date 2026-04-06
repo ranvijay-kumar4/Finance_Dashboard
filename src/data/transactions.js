@@ -1,17 +1,14 @@
+// Adding a `name` field broadly across dataset configurations
 export const transactionsData = [
-  { id: '1', date: '2023-10-01', amount: 3500, category: 'Salary', type: 'income' },
-  { id: '2', date: '2023-10-02', amount: 120.50, category: 'Food', type: 'expense' },
-  { id: '3', date: '2023-10-05', amount: 80, category: 'Transport', type: 'expense' },
-  { id: '4', date: '2023-10-10', amount: 450, category: 'Shopping', type: 'expense' },
-  { id: '5', date: '2023-10-12', amount: 200, category: 'Freelance', type: 'income' },
-  { id: '6', date: '2023-10-15', amount: 65.20, category: 'Food', type: 'expense' },
-  { id: '7', date: '2023-10-18', amount: 1500, category: 'Travel', type: 'expense' },
-  { id: '8', date: '2023-10-22', amount: 120, category: 'Utilities', type: 'expense' },
-  { id: '9', date: '2023-10-25', amount: 50, category: 'Entertainment', type: 'expense' },
-  { id: '10', date: '2023-10-28', amount: 300, category: 'Bonus', type: 'income' },
-  { id: '11', date: '2023-11-01', amount: 3500, category: 'Salary', type: 'income' },
-  { id: '12', date: '2023-11-03', amount: 145.80, category: 'Food', type: 'expense' },
-  { id: '13', date: '2023-11-06', amount: 90, category: 'Transport', type: 'expense' },
-  { id: '14', date: '2023-11-10', amount: 320, category: 'Shopping', type: 'expense' },
-  { id: '15', date: '2023-11-15', amount: 85.50, category: 'Food', type: 'expense' },
-];
+    { id: '1', date: '2026-03-01', amount: 4500, category: 'Salary', type: 'income', name: 'Tech Corp Deposit' },
+    { id: '2', date: '2026-03-02', amount: 120, category: 'Food', type: 'expense', name: 'Zomato Order' },
+    { id: '3', date: '2026-03-05', amount: 250, category: 'Travel', type: 'expense', name: 'Uber Rides' },
+    { id: '4', date: '2026-03-10', amount: 1500, category: 'Rent', type: 'expense', name: 'Apartment Lease' },
+    { id: '5', date: '2026-03-12', amount: 80, category: 'Shopping', type: 'expense', name: 'Amazon Supplies' },
+    { id: '6', date: '2026-03-15', amount: 200, category: 'Utilities', type: 'expense', name: 'Electric Bill' },
+    { id: '7', date: '2026-03-20', amount: 350, category: 'Freelance', type: 'income', name: 'Client Payment' },
+    { id: '8', date: '2026-03-25', amount: 60, category: 'Entertainment', type: 'expense', name: 'Netflix & Spotify' },
+    { id: '9', date: '2026-04-01', amount: 4500, category: 'Salary', type: 'income', name: 'Tech Corp Deposit' },
+    { id: '10', date: '2026-04-03', amount: 45, category: 'Food', type: 'expense', name: 'Starbucks' },
+    { id: '11', date: '2026-04-03', amount: 85, category: 'Shopping', type: 'expense', name: 'Nike Outlet' }
+  ];
